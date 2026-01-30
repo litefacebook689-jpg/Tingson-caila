@@ -1,0 +1,188 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title> Web Layout </title>
+<style>
+
+.container {
+    display: flex;
+    width: 100%;
+}
+
+article {
+    padding: 20px;
+    width: 70%;
+    background-color: lightblue;
+    min-height: 300px;
+}
+
+.sidebar {
+    width: 30%;
+    background-color: pink;
+    padding: 20px;
+}
+
+.sidebar ul {
+    list-style-type: none;
+    padding: 0;
+}
+
+.sidebar ul li a {
+    display: block;
+    padding: 10px;
+    text-decoration: none;
+    color: black;
+}
+
+.sidebar ul li a:hover {
+    background-color: red;
+}
+
+ul.nav {
+    display: flex;
+    list-style-type: none;
+    margin: 0;
+    padding: 0;
+    background-color: blue;
+}
+
+ul.nav li a {
+    display: block;
+    color: white;
+    padding: 14px 16px;
+    text-decoration: none;
+}
+
+ul.nav li a:hover {
+    background-color: darkblue; /* Idinagdag para may feedback */
+    color: white;
+}
+
+header {
+    background-color: purple;
+    padding: 5px;
+    text-align: center;
+    font-size: 35px;
+    color: White;
+}
+
+footer {
+    background-color: purple;
+    padding: 5px;
+    text-align: center;
+    color: white;
+}
+
+section::after {
+    content: "";
+    display: table;
+    clear: both;
+}
+
+</style>
+</head>
+
+<body>
+<header>
+ <h2>SDIHS</h2>
+ <h3 style="font-size: 18px;"> Santo Domingo Integrated High School</h3>
+</header>
+
+<ul class="nav">
+<li><a href="#" onclick="loadContent('home')">Home</a></li>
+<li><a href="http://127.0.0.1:22029/main/0/storage/emulated/0/Download/2M.html" onclick="loadContent('first')">Activities</a></li>
+<li><a href="http://127.0.0.1:22029/main/0/storage/emulated/0/Download/3x.html" onclick="loadContent('second')">Assessment</a></li>
+<li><a href="http://127.0.0.1:22029/main/0/storage/emulated/0/Download/3x.html" onclick="loadContent('third')">Reference</a></li>
+<li><a href="#" onclick="loadContent('about')">About</a></li>
+
+</ul>
+
+<section>
+<div class="container">
+<nav class="sidebar">
+ <ul>
+<li><a href="#" onclick="loadContent('content')">Content</a></li>
+<li><a href="#" onclick="loadContent('performance')">Performance Standard</a></li>
+<li><a href="#" onclick="loadContent('contentStd')">Content Standard</a></li>
+<li><a href="#" onclick="loadContent('competencies')">Learning Competencies</a></li>
+<li><a href="#" onclick="loadContent('objectives')">Objectives</a></li>
+</ul>
+</nav>
+
+<article id="content">
+ 
+</article>
+</div>
+</section>
+
+<footer>
+<p>Fourth Year Student Batch 2025-2026.</p>
+</footer>
+
+<script>
+function loadContent(section) {
+const content = document.getElementById('content');
+
+// Inayos ang mga section names para hindi magkaroon ng problema
+if (section === 'home') {
+content.innerHTML = `
+   <h1> Santo Domingo Integrated High School </h1>
+        <p>
+             <h2> School Profile </h2>
+            <h3> Mission </h3>
+            <p>
+                We dream of Filipinos who passionately love their country and whose values and competencies
+                enable them to realize their full potential and contribute meaningfully to building the nation.
+            <h3> Vision </h3>
+             <p>
+               We dream of Filipinos
+who passionately love their country
+and whose values and competencies
+enable them to realize their full potential
+and contribute meaningfully to building the nation.
+            <h3> core </h3>
+            <p>
+               Maka-Diyos
+Maka-tao
+Makakalikasan
+Makabansa
+        </p>
+`;
+}
+
+else if (section === 'first') {
+content.innerHTML = `
+   <h2>Activities</h2>
+   <p>Mga nilalaman para sa Ikalawang Markahan.</p>
+`;
+}
+
+else if (section === 'second') {
+content.innerHTML = `
+   <h2>Second Quarter</h2>
+   <p>Mga nilalaman para sa Ikalawang Markahan.</p>
+`;
+}
+
+else if (section === 'about') {
+content.innerHTML = `
+ <h2>Always Remember! Education is the Key to success</h2>
+   <h2>Mga Kasapi ng Grupo</h2>
+   <ul>
+     <li><a href="https://www.facebook.com/share/181UybAz5R/" target="_blank">Jessa Mae Villaruel</a></li>
+     <li><a href="https://www.facebook.com/huzien.moncada" target="_blank">Huzien Moncada</a></li>
+     <li><a href="https://www.facebook.com/share/18AUAUdhxp/" target="_blank">Edralyn Del Pilar</a></li>
+     <li><a href="https://www.facebook.com/share/16dHtg5hmq/" target="_blank">Caila Mae Tingson</a></li>
+     <li><a href="https://www.facebook.com/share/192qiqLcqM/" target="_blank">Anne Jullienne S. Verzosa</a></li>
+   </ul>
+`;
+}
+
+else if (section === 'content') {
+content.innerHTML = `
+   <h2>Career Opportunities</h2>
+   <h3>agriculturists</h3>-<p> A professional who studies and applies scientific principles to crop production, soil management, and agricultural sustainability</p>
+   <h3>>farm technicians</h3>-<p> A skilled worker who maintains farm equipment, assists with crop and livestock care, and implements agricultural practices.</p>
+   <h3>farm owner</h3>-<p>An individual who owns and manages a farm, overseeing operations, production, and business aspects</</p>
+   <h2>Business opportunities</h2>   
+    <h3>traders</h3>-<p>A person who buys and sells agricultural products, connecting farmer
